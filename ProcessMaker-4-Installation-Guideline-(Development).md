@@ -132,6 +132,18 @@ command=cron -f
 EOF'
 ```
 
+If you have any issue with laravel-echo-server, you can use [Pusher](https://pusher.com/). Create a channel with name `processmaker` and change value in `.env` file:
+```
+BROADCAST_DRIVER=pusher
+...
+PUSHER_APP_ID=your_app_id
+PUSHER_APP_KEY=your_app_key
+PUSHER_APP_SECRET=your_app_secret
+PUSHER_CLUSTER=your_app_cluster
+PUSHER_TLS=TRUE
+PUSHER_DEBUG=FALSE
+```
+
 ### Step 10. Setup ProcessMaker
 
 1. Clone Processmaker source to `pm4` folder:
