@@ -50,15 +50,15 @@ Click [this link](https://github.com/nodesource/distributions#manual-installatio
 ### Step 5. Install Docker
 * [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
 * [Install Docker Compose on Ubuntu](https://docs.docker.com/compose/install/)
-* If you are using proxy, check it out [this link](https://docs.docker.com/network/proxy/#use-environment-variables)
+* If you are behind proxy, check it out [this link](https://docs.docker.com/network/proxy/#use-environment-variables)
 
 ### Step 6. Run MySQL and Redis server
 Create `.env` file:
 ```
 cat <<EOF> db.env
-MYSQL_ROOT_PASSWORD=password
-MYSQL_PASSWORD=password
-MYSQL_USER=processmaker
+MYSQL_ROOT_PASSWORD=pass
+MYSQL_PASSWORD=pass
+MYSQL_USER=pm
 MYSQL_DATABASE=processmaker
 EOF
 ```
@@ -83,18 +83,18 @@ services:
     env_file:
       - db.env
     volumes:
-      - database:/var/lib/mysql
+      - mysql-data:/var/lib/mysql
   phpmyadmin:
     image: phpmyadmin
     container_name: phpmyadmin
     ports:
-      - 81:80
+      - 8080:80
     restart: always
     environment:
       PMA_HOST: mariadb
 volumes:
-  database:
-EOF
+  mysql-data:
+EOF'
 ```
 
 Run docker-compose:
@@ -116,8 +116,7 @@ $ sudo cp -r /tmp/pm4core-docker/build-files/laravel-cron /etc/cron.d/laravel-cr
 $ sudo chmod 0644 /etc/cron.d/laravel-cron && crontab /etc/cron.d/laravel-cron
 ```
 
-### Step 9. Setup Supervisor
-
+### Step 9. Setup Supervisord
 ```
 $ sudo bash -c 'cat << "EOF" > /etc/supervisor/conf.d/services.conf
 [program:horizon]
@@ -130,7 +129,7 @@ command=npx laravel-echo-server start
 
 [program:cron]
 command=cron -f
-EOF
+EOF'
 ```
 
 ### Step 10. Setup ProcessMaker
@@ -138,8 +137,7 @@ EOF
 1. Clone Processmaker source to `pm4` folder:
 ```
 $ sudo mkdir -p /code/pm4
-$ sudo chown $USER:$USER /code/pm4
-$ git clone https://github.com/BPMS-VTS/bpms.git /code/pm4
+$ git clone https://github.com/jounger/processmaker.git /code/pm4
 ```
 
 2. Copy configuration files to `pm4` folder:
@@ -160,16 +158,12 @@ $ export PM_DOCKER_SOCK=/var/run/docker.sock
 Replace to correct info:
 ```
 $ sed -i 's/h mysql/h 127\.0\.0\.1/g' /code/pm4/init.sh
-$ sed -i 's/u pm/u processmaker/g' /code/pm4/init.sh
-$ sed -i 's/ppass/ppassword/g' /code/pm4/init.sh
 $ sed -i 's/host=mysql/host=127\.0\.0\.1/g' /code/pm4/init.sh
 $ sed -i 's/host=redis/host=127\.0\.0\.1/g' /code/pm4/init.sh
-$ sed -i 's/username=pm/username=processmaker/g' /code/pm4/init.sh
-$ sed -i 's/password=pass/password=password/g' /code/pm4/init.sh
 $ chmod +x /code/pm4/init.sh
 ```
 
-If you are using proxy, run commands bellow:
+If you are behind proxy, run commands bellow:
 ```
 $ git checkout /code/pm4/ProcessMaker/Console/Commands/BuildScriptExecutors.php
 $ sed -i 's/docker build/docker build \-\-build\-arg http\_proxy\=http\:\/\/0\.0\.0\.0\:0 \-\-build\-arg https\_proxy\=http\:\/\/0\.0\.0\.0\:0/g' /code/pm4/ProcessMaker/Console/Commands/BuildScriptExecutors.php
@@ -183,13 +177,18 @@ $ sudo chown -R :www-data /code/pm4/bootstrap/cache/
 $ sudo chmod -R 0777 /code/pm4/storage/
 $ sudo chmod -R o+w /code/pm4/storage/
 $ sudo chmod -R 0775 /code/pm4/bootstrap/cache/
-$ sudo php artisan key:generate
 ```
 5. Install composer and node dependencies:
+Composer:
 ```
 $ cd /code/pm4
 $ composer install
-$ ./init.sh
+$ sudo php artisan key:generate
+$ /code/pm4/init.sh
+```
+
+NPM:
+```
 $ npm install --unsafe-perm=true
 $ npm run dev
 ```
@@ -231,7 +230,7 @@ server {
         deny all;
     }
 }
-EOF
+EOF'
 ```
 Then...
 ```
