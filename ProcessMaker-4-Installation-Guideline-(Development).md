@@ -122,17 +122,34 @@ $ sudo bash -c 'cat << "EOF" > /etc/supervisor/conf.d/services.conf
 [program:horizon]
 directory=/code/pm4
 command=php artisan horizon
+autostart=true
+autorestart=true
+user=root
+numprocs=1
+redirect_stderr=true
 
 [program:laravel-echo-server]
 directory=/code/pm4
 command=npx laravel-echo-server start
+autostart=true
+autorestart=true
+user=root
+numprocs=1
+redirect_stderr=true
 
 [program:cron]
 command=cron -f
 EOF'
 ```
 
-If you have any issue with laravel-echo-server, you can use [Pusher](https://pusher.com/). Create a channel with name `processmaker` and change value in `.env` file:
+Useful commands:
+```
+$ sudo systemctl status supervisor
+$ sudo systemctl start supervisor
+$ sudo systemctl restart supervisor
+```
+
+If you have any issue with laravel-echo-server, you can use [pusher](https://pusher.com/). Create a channel with name `processmaker` and change value in `.env` file:
 ```
 BROADCAST_DRIVER=pusher
 ...
