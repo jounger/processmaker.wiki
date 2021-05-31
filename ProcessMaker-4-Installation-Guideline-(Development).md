@@ -290,9 +290,11 @@ Enter http://localhost and use default account to login site:
 In case you setup Processmaker inside VirtualBox and want to export it outside, firewall must be install and allow what ports you want:
 ```
 $ sudo apt-get install ufw
+$ sudo ufw enable
 $ sudo ufw allow ssh // ssh (22) to allow access to inside VM
 $ sudo ufw allow 80 // 80 is application port
 $ sudo ufw allow 6001 // 6001 is websocket port
+$ sudo ufw status verbose
 ```
 
 In VirtualBox forward above ports.
