@@ -111,7 +111,7 @@ $ sudo docker-compose up -d
 
 ### Step 7. Get PM4Core configuration files
 ```
-$ git clone https://github.com/ProcessMaker/pm4core-docker.git /tmp/pm4core-docker
+$ git clone https://github.com/jounger/pm4core-docker.git /tmp/pm4core-docker
 ```
 
 ### Step 8. Setting Cron Jobs
