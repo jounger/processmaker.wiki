@@ -94,23 +94,20 @@ services:
       PMA_HOST: mariadb
 volumes:
   mysql-data:
-EOF'
+EOF
 ```
 
 Run docker-compose:
-
 ```
 sudo docker-compose up -d
 ```
 
 ### Step 7. Get PM4Core configuration files
-
 ```
 $ git clone https://github.com/ProcessMaker/pm4core-docker.git /tmp/pm4core-docker
 ```
 
 ### Step 8. Setting Cron Jobs
-
 ```
 $ sudo cp -r /tmp/pm4core-docker/build-files/laravel-cron /etc/cron.d/laravel-cron
 $ sudo chmod 0644 /etc/cron.d/laravel-cron && crontab /etc/cron.d/laravel-cron
@@ -162,7 +159,6 @@ PUSHER_DEBUG=FALSE
 ```
 
 ### Step 10. Setup ProcessMaker
-
 1. Clone Processmaker source to `pm4` folder:
 ```
 $ sudo mkdir -p /code/pm4
@@ -184,7 +180,8 @@ $ export PM_APP_PORT=8080
 $ export PM_BROADCASTER_PORT=6001
 $ export PM_DOCKER_SOCK=/var/run/docker.sock
 ```
-Replace to correct info:
+
+Change name of containers by local IP address (127.0.0.1):
 ```
 $ sed -i 's/h mysql/h 127\.0\.0\.1/g' /code/pm4/init.sh
 $ sed -i 's/host=mysql/host=127\.0\.0\.1/g' /code/pm4/init.sh
@@ -218,6 +215,7 @@ $ /code/pm4/init.sh
 
 NPM:
 ```
+$ cd /code/pm4
 $ npm install --unsafe-perm=true
 $ npm run dev
 ```
@@ -277,7 +275,8 @@ Turn on debug mode in `.env` to trace detail errors instead of the Whoops page.
 ```
 APP_DEBUG=TRUE
 ```
-Goto http://localhost:80 and use default account to login site:
+
+Enter http://localhost and use default account to login site:
 - username: admin
 - password: admin123
 
