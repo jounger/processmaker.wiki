@@ -233,7 +233,7 @@ Create nginx configuration file for processmaker:
 $ sudo bash -c 'cat << "EOF" > /etc/nginx/sites-available/processmaker.conf
 server {
     listen 80;
-    server_name processmaker.local;
+    server_name localhost;
     root /code/pm4/public;
 
     add_header X-Frame-Options "SAMEORIGIN";
