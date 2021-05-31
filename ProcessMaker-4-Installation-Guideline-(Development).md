@@ -34,10 +34,10 @@ $ sudo apt install -y \
 
 ### Step 3. Install Composer
 ```
+$ cd /tmp
 $ wget -O composer-setup.php https://getcomposer.org/installer
 $ sudo php composer-setup.php --install-dir=/usr/local/bin --filename=composer
 $ composer self-update
-$ rm -rf composer-setup.php
 ```
 
 ### Step 4. Install NodeJS
@@ -52,10 +52,17 @@ Click [this link](https://github.com/nodesource/distributions#manual-installatio
 * [Install Docker Compose on Ubuntu](https://docs.docker.com/compose/install/)
 * If you are behind proxy, check it out [this link](https://docs.docker.com/network/proxy/#use-environment-variables)
 
-### Step 6. Run MySQL and Redis server
-Create `.env` file:
+### Step 6. Setup MySQL and Redis server
+Create a folder:
 ```
-cat <<EOF> db.env
+$ sudo mkdir -p /code/docker
+$ cd /code/docker
+```
+
+Inside this folder create 2 file `db.env` and `docker-compose.yml`:
+Create `db.env` file:
+```
+$ cat <<EOF> db.env
 MYSQL_ROOT_PASSWORD=pass
 MYSQL_PASSWORD=pass
 MYSQL_USER=pm
@@ -65,7 +72,7 @@ EOF
 
 Create `docker-compose.yml` file:
 ```
-cat << EOF > docker-compose.yml
+$ cat << EOF > docker-compose.yml
 version: "3.7"
 services:
   redis:
@@ -76,7 +83,7 @@ services:
     restart: always
   mysql:
     image: mariadb
-    container_name: mariadb
+    container_name: mysql
     restart: always
     ports:
       - 3306:3306
@@ -91,7 +98,7 @@ services:
       - 8080:80
     restart: always
     environment:
-      PMA_HOST: mariadb
+      PMA_HOST: mysql
 volumes:
   mysql-data:
 EOF
@@ -99,7 +106,7 @@ EOF
 
 Run docker-compose:
 ```
-sudo docker-compose up -d
+$ sudo docker-compose up -d
 ```
 
 ### Step 7. Get PM4Core configuration files
@@ -159,19 +166,19 @@ PUSHER_DEBUG=FALSE
 ```
 
 ### Step 10. Setup ProcessMaker
-1. Clone Processmaker source to `pm4` folder:
+1. Get Processmaker source:
 ```
 $ sudo mkdir -p /code/pm4
 $ git clone https://github.com/jounger/processmaker.git /code/pm4
 ```
 
-2. Copy configuration files to `pm4` folder:
+2. Copy configuration files:
 ```
 $ cp -r /tmp/pm4core-docker/build-files/laravel-echo-server.json /code/pm4
 $ cp -r /tmp/pm4core-docker/build-files/init.sh /code/pm4
 ```
 
-3. Change database configuration in `/code/pm4/init.sh` file:
+3. Change database configurations:
 Export environment variables:
 ```
 $ export PM_VERSION=4.1.18
@@ -270,7 +277,7 @@ $ sudo systemctl reload nginx
 $ sudo systemctl restart nginx
 ```
 
-### Notice: Debuging
+### Notice: Debugging
 Turn on debug mode in `.env` to trace detail errors instead of the Whoops page.
 ```
 APP_DEBUG=TRUE
