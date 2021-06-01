@@ -59,8 +59,9 @@ $ sudo mkdir -p /code/docker
 $ cd /code/docker
 ```
 
-Inside this folder create 2 file `db.env` and `docker-compose.yml`:
-Create `db.env` file:
+Inside this folder create 2 file `db.env` and `docker-compose.yml`.
+
+`db.env` file:
 ```
 $ cat <<EOF> db.env
 MYSQL_ROOT_PASSWORD=pass
@@ -70,7 +71,7 @@ MYSQL_DATABASE=processmaker
 EOF
 ```
 
-Create `docker-compose.yml` file:
+`docker-compose.yml` file:
 ```
 $ cat << EOF > docker-compose.yml
 version: "3.7"
