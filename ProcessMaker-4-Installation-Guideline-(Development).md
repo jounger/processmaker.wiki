@@ -228,7 +228,7 @@ $ npm run dev
 ```
 
 ### Step 11. Setup Nginx
-Create nginx configuration file for processmaker:
+Create NGINX configuration file:
 ```
 $ sudo bash -c 'cat << "EOF" > /etc/nginx/sites-available/processmaker.conf
 server {
@@ -266,11 +266,12 @@ server {
 }
 EOF'
 ```
-Then...
+
+Start NGINX:
 ```
-$ sudo ln -s /etc/nginx/sites-available/processmaker.conf /etc/nginx/sites-enabled/
-$ sudo rm /etc/nginx/sites-enabled/default
 $ sudo nginx -t
+$ sudo rm /etc/nginx/sites-enabled/default
+$ sudo ln -s /etc/nginx/sites-available/processmaker.conf /etc/nginx/sites-enabled/default
 $ sudo systemctl enable nginx
 $ sudo systemctl start nginx
 $ sudo systemctl reload nginx
@@ -296,7 +297,5 @@ $ sudo ufw allow 80 // 80 is application port
 $ sudo ufw allow 6001 // 6001 is websocket port
 $ sudo ufw status verbose
 ```
-
-In VirtualBox forward above ports.
 
 End.
