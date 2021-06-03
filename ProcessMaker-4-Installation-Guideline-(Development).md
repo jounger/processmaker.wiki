@@ -96,7 +96,7 @@ services:
     image: phpmyadmin
     container_name: phpmyadmin
     ports:
-      - 8080:80
+      - 8888:80
     restart: always
     environment:
       PMA_HOST: mysql
