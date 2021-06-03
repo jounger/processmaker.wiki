@@ -299,4 +299,15 @@ $ sudo ufw allow 6001 // 6001 is websocket port
 $ sudo ufw status verbose
 ```
 
+Setup `openssh-server`:
+```
+$ sudo apt-get install openssh-server
+$ ssh -V // check version
+$ sudo systemctl status ssh
+$ ip a // find your ip address
+```
+
+Reference:
+- [How to Connect Virtual box with Visual Studio Code to Edit Code?](https://latitudeinnovation.com.my/2020/06/22/virtual-box/)
+
 End.
